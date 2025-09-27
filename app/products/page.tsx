@@ -1,328 +1,449 @@
-import { ArrowRight, Package, Factory, Leaf, Shield, Star } from "lucide-react"
+"use client"
+
+import Link from "next/link"
+import { ArrowRight, Factory, Leaf, Package, Shield, Star } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
+const productCategories = [
+	{
+		id: "corrugated",
+		title: "Corrugated Systems",
+		description:
+			"Engineered corrugated formats balancing strength, stackability, and brand expression.",
+		products: [
+			{
+				name: "Standard Shipping Boxes",
+				description:
+					"Reliable corrugated boxes for e-commerce and retail shipping needs.",
+				features: [
+					"Multi-depth options",
+					"High crush strength",
+					"Recyclable material",
+					"Ink optimization",
+				],
+				image: "/corrugated-cardboard-boxes-stacked.jpg",
+			},
+			{
+				name: "Heavy-Duty Industrial",
+				description: "Reinforced corrugated packaging for heavy industrial products.",
+				features: [
+					"Moisture barriers",
+					"Shock absorption",
+					"Custom inserts",
+					"Pallet optimization",
+				],
+				image: "/industrial-packaging-heavy-duty-crates.jpg",
+			},
+			{
+				name: "Food Grade",
+				description:
+					"FDA compliant corrugated formats built for perishables and quick service brands.",
+				features: [
+					"Food-safe inks",
+					"Grease resistant",
+					"Temperature stable",
+					"Tamper cues",
+				],
+				image: "/modern-food-packaging-containers.jpg",
+			},
+		],
+	},
+	{
+		id: "flexible",
+		title: "Flexible Packaging",
+		description: "Lightweight, high-barrier formats tuned for modern omnichannel retail.",
+		products: [
+			{
+				name: "Stand-up Pouches",
+				description: "Versatile pouches with premium finishes for FMCG and beauty.",
+				features: [
+					"Resealable",
+					"Custom gussets",
+					"Gloss + matte",
+					"High color fidelity",
+				],
+				image: "/cosmetic-packaging-elegant-beauty-containers.jpg",
+			},
+			{
+				name: "Vacuum Packs",
+				description:
+					"Barrier-first solutions extending shelf life for perishables and pharma.",
+				features: [
+					"Multi-layer films",
+					"Oxygen control",
+					"Laser scoring",
+					"Tamper evidence",
+				],
+				image: "/pharmaceutical-packaging-boxes-white-clean.jpg",
+			},
+			{
+				name: "Laminated Wraps",
+				description: "Custom laminations pairing sustainability with performance.",
+				features: [
+					"Mono-material",
+					"Compostable options",
+					"High tensile strength",
+					"Digital personalization",
+				],
+				image: "/eco-friendly-packaging-sustainable-green-boxes.jpg",
+			},
+		],
+	},
+	{
+		id: "rigid",
+		title: "Rigid Forms",
+		description: "Luxury rigid constructions for couture retail, gifting, and limited editions.",
+		products: [
+			{
+				name: "Drawer Boxes",
+				description:
+					"Premium drawer systems with magnetic closures and layered reveals.",
+				features: [
+					"Foil stamping",
+					"Custom inserts",
+					"Recycled boards",
+					"Soft-touch wraps",
+				],
+				image: "/luxury-gift-boxes-elegant-premium.jpg",
+			},
+			{
+				name: "Presentation Kits",
+				description: "Multi-tier experiences for sampling and influencer outreach.",
+				features: [
+					"Modular trays",
+					"Magnetic closures",
+					"Interactive reveals",
+					"Smart device integration",
+				],
+				image: "/sophisticated-packaging-design-studio-with-modern-.jpg",
+			},
+			{
+				name: "Protective Cases",
+				description:
+					"High impact protection for technology, automotive, and instrumentation.",
+				features: [
+					"CNC foam",
+					"Weather resistant",
+					"Reusable hardware",
+					"Serialized tracking",
+				],
+				image: "/electronics-packaging-anti-static-foam.jpg",
+			},
+		],
+	},
+	{
+		id: "sustainable",
+		title: "Sustainable Collection",
+		description: "Circular packaging architectures reducing waste and carbon intensity.",
+		products: [
+			{
+				name: "Biodegradable Series",
+				description: "Plant-based substrates designed to return to the earth safely.",
+				features: [
+					"Certified compostable",
+					"Zero PFAS",
+					"Print ready",
+					"Short-run friendly",
+				],
+				image: "/eco-friendly-packaging-sustainable-green-boxes.jpg",
+			},
+			{
+				name: "Recycled Fiber",
+				description:
+					"High post-consumer content options without aesthetic compromise.",
+				features: [
+					"80% PCR",
+					"Premium texture",
+					"Water-based inks",
+					"Circular sourcing",
+				],
+				image: "/corrugated-cardboard-boxes-stacked.jpg",
+			},
+			{
+				name: "Reusable Systems",
+				description:
+					"Durable packaging designed for multiple life cycles and reverse logistics.",
+				features: [
+					"RFID tracking",
+					"Easy refurbishment",
+					"Brand refresh kits",
+					"Lifecycle analytics",
+				],
+				image: "/custom-packaging-inserts-foam-protective.jpg",
+			},
+		],
+	},
+]
+
+const differentiators = [
+	{
+		icon: Shield,
+		title: "Quality benchmarked",
+		description:
+			"Lab-tested for compression, transit, temperature, and shelf performance across industries.",
+	},
+	{
+		icon: Leaf,
+		title: "Sustainably sourced",
+		description:
+			"Partnerships with global material innovators to provide greener alternatives at scale.",
+	},
+	{
+		icon: Star,
+		title: "Brand elevated",
+		description:
+			"CMF expertise ensures tactile finishes and visual storytelling remain uncompromised.",
+	},
+	{
+		icon: Factory,
+		title: "Manufacturing ready",
+		description:
+			"Supplier integration and digital specs handoff accelerate production timelines.",
+	},
+]
+
+const industries = [
+	{ name: "Beauty & Wellness", stat: "160+ bespoke SKUs" },
+	{ name: "Food & Beverage", stat: "210+ certified formats" },
+	{ name: "Pharmaceuticals", stat: "90+ compliant packs" },
+	{ name: "Luxury Retail", stat: "75+ couture collections" },
+	{ name: "Electronics", stat: "130+ protective kits" },
+	{ name: "Automotive", stat: "95+ component solutions" },
+]
+
 export default function ProductsPage() {
-  const productCategories = [
-    {
-      id: "corrugated",
-      title: "Corrugated Boxes",
-      description: "Durable and versatile corrugated packaging solutions for various industries.",
-      products: [
-        {
-          name: "Standard Shipping Boxes",
-          description: "Reliable corrugated boxes for e-commerce and retail shipping needs.",
-          features: [
-            "Multiple sizes available",
-            "High crush strength",
-            "Recyclable material",
-            "Custom printing options",
-          ],
-          image: "/placeholder.svg?key=shipping-boxes",
-        },
-        {
-          name: "Heavy-Duty Industrial Boxes",
-          description: "Reinforced corrugated packaging for heavy industrial products.",
-          features: ["Extra strength construction", "Moisture resistant", "Stackable design", "Custom dimensions"],
-          image: "/placeholder.svg?key=industrial-boxes",
-        },
-        {
-          name: "Food Grade Packaging",
-          description: "FDA-approved corrugated boxes for food and beverage industries.",
-          features: ["Food-safe materials", "Grease resistant", "Temperature stable", "Hygienic design"],
-          image: "/placeholder.svg?key=food-packaging",
-        },
-      ],
-    },
-    {
-      id: "flexible",
-      title: "Flexible Packaging",
-      description: "Innovative flexible packaging solutions for modern product requirements.",
-      products: [
-        {
-          name: "Stand-Up Pouches",
-          description: "Convenient and attractive pouches for food, cosmetics, and consumer goods.",
-          features: ["Resealable options", "Barrier protection", "Custom graphics", "Various sizes"],
-          image: "/placeholder.svg?key=stand-up-pouches",
-        },
-        {
-          name: "Vacuum Bags",
-          description: "High-barrier vacuum packaging for extended product shelf life.",
-          features: ["Oxygen barrier", "Puncture resistant", "Clear visibility", "Heat sealable"],
-          image: "/placeholder.svg?key=vacuum-bags",
-        },
-        {
-          name: "Laminated Films",
-          description: "Multi-layer films providing superior protection and presentation.",
-          features: ["Multi-layer construction", "Custom thickness", "Print compatibility", "Chemical resistance"],
-          image: "/placeholder.svg?key=laminated-films",
-        },
-      ],
-    },
-    {
-      id: "rigid",
-      title: "Rigid Packaging",
-      description: "Sturdy rigid packaging solutions for premium products and industrial applications.",
-      products: [
-        {
-          name: "Plastic Containers",
-          description: "Durable plastic containers for various storage and packaging needs.",
-          features: ["Chemical resistant", "Stackable design", "Tamper evident", "Multiple colors"],
-          image: "/placeholder.svg?key=plastic-containers",
-        },
-        {
-          name: "Metal Cans",
-          description: "High-quality metal packaging for food, beverages, and industrial products.",
-          features: ["Corrosion resistant", "Hermetic seal", "Recyclable", "Custom labeling"],
-          image: "/placeholder.svg?key=metal-cans",
-        },
-        {
-          name: "Glass Bottles",
-          description: "Premium glass packaging for beverages, pharmaceuticals, and cosmetics.",
-          features: ["Inert material", "Premium appearance", "Reusable", "Various shapes"],
-          image: "/placeholder.svg?key=glass-bottles",
-        },
-      ],
-    },
-    {
-      id: "sustainable",
-      title: "Sustainable Solutions",
-      description: "Eco-friendly packaging options that reduce environmental impact.",
-      products: [
-        {
-          name: "Biodegradable Packaging",
-          description: "Environmentally friendly packaging that naturally decomposes.",
-          features: ["Compostable materials", "Biodegradable", "Plant-based", "Carbon neutral"],
-          image: "/placeholder.svg?key=biodegradable-packaging",
-        },
-        {
-          name: "Recycled Content Boxes",
-          description: "Packaging made from high percentage of recycled materials.",
-          features: ["Post-consumer content", "Recyclable", "Reduced footprint", "Cost effective"],
-          image: "/placeholder.svg?key=recycled-boxes",
-        },
-        {
-          name: "Reusable Containers",
-          description: "Durable containers designed for multiple use cycles.",
-          features: ["Long-lasting design", "Easy cleaning", "Stackable", "Brand customization"],
-          image: "/placeholder.svg?key=reusable-containers",
-        },
-      ],
-    },
-  ]
+	return (
+		<div className="space-y-24 pb-24 pt-28">
+			<section className="relative overflow-hidden py-24 sm:py-28">
+				<div
+					className="absolute inset-0 aurora-sheen opacity-70"
+					aria-hidden="true"
+				/>
+				<div className="relative mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
+					<Badge className="mx-auto mb-4 bg-primary/15 text-primary">
+						Collections catalog
+					</Badge>
+					<h1 className="font-serif text-4xl text-balance text-foreground sm:text-6xl">
+						Tailored packaging architectures engineered for performance and
+						distinction.
+					</h1>
+					<p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground">
+						Choose from modular systems or commission bespoke builds. Each
+						collection is backed by rigorous testing, conscious sourcing, and
+						end-to-end launch support.
+					</p>
+					<div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+						<Button
+							asChild
+							size="lg"
+							className="bg-gradient-to-r from-primary via-accent to-secondary text-primary-foreground"
+						>
+							<Link href="/contact">Request curated samples</Link>
+						</Button>
+						<Button
+							asChild
+							size="lg"
+							variant="outline"
+							className="border-border/70 bg-background/70"
+						>
+							<Link href="/contact">Consult a packaging strategist</Link>
+						</Button>
+					</div>
+				</div>
+			</section>
 
-  const features = [
-    {
-      icon: Shield,
-      title: "Superior Protection",
-      description: "Advanced materials and engineering ensure maximum product protection during storage and transit.",
-    },
-    {
-      icon: Leaf,
-      title: "Eco-Friendly Options",
-      description: "Sustainable packaging solutions that minimize environmental impact without compromising quality.",
-    },
-    {
-      icon: Star,
-      title: "Custom Design",
-      description: "Tailored packaging designs that reflect your brand identity and meet specific requirements.",
-    },
-    {
-      icon: Factory,
-      title: "Industrial Grade",
-      description: "Heavy-duty packaging solutions designed for demanding industrial and commercial applications.",
-    },
-  ]
+			<section className="relative">
+				<div
+					className="absolute inset-0 bg-grid-pattern opacity-10"
+					aria-hidden="true"
+				/>
+				<div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+					<Tabs defaultValue="corrugated" className="w-full">
+						<div className="flex flex-col gap-8 lg:flex-row lg:justify-between lg:gap-16">
+							<div className="max-w-xl space-y-4">
+								<h2 className="font-serif text-4xl text-foreground sm:text-5xl">
+									Collections built for every moment
+								</h2>
+								<p className="text-lg text-muted-foreground">
+									Explore curated sets or mix modules to create a hybrid
+									solution tuned to your product journey.
+								</p>
+							</div>
+							<TabsList className="grid w-full max-w-xl grid-cols-2 rounded-full border border-border/40 bg-background/70 p-1 backdrop-blur lg:max-w-sm">
+								{productCategories.map((category) => (
+									<TabsTrigger
+										key={category.id}
+										value={category.id}
+										className="rounded-full text-sm"
+									>
+										{category.title.split(" ")[0]}
+									</TabsTrigger>
+								))}
+							</TabsList>
+						</div>
 
-  const industries = [
-    { name: "Food & Beverage", count: "150+ Products" },
-    { name: "E-commerce", count: "200+ Solutions" },
-    { name: "Pharmaceuticals", count: "80+ Options" },
-    { name: "Electronics", count: "120+ Variants" },
-    { name: "Automotive", count: "90+ Products" },
-    { name: "Cosmetics", count: "110+ Solutions" },
-  ]
+						{productCategories.map((category) => (
+							<TabsContent
+								key={category.id}
+								value={category.id}
+								className="relative mt-12 space-y-10"
+							>
+								<div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+									<div className="space-y-4">
+										<Badge className="bg-secondary/20 text-secondary-foreground">
+											{category.title}
+										</Badge>
+										<p className="text-lg text-muted-foreground">
+											{category.description}
+										</p>
+									</div>
+									<div className="rounded-3xl border border-border/40 bg-background/75 p-6 text-sm text-muted-foreground">
+										<h3 className="text-base font-semibold text-foreground">
+											Modular toolkit
+										</h3>
+										<p className="mt-2 leading-relaxed">
+											Begin with our proven base formats and tailor finishes,
+											inserts, certifications, and supply chain programs to
+											match your roadmap.
+										</p>
+									</div>
+								</div>
 
-  return (
-    <div className="pt-16">
-      {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-br from-primary/5 to-secondary/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <Badge className="mb-4">Our Products</Badge>
-            <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6 text-balance">
-              Comprehensive packaging solutions for every need
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty">
-              Discover our extensive range of high-quality packaging products designed to protect, preserve, and present
-              your products in the best possible way.
-            </p>
-          </div>
+								<div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+									{category.products.map((product) => (
+										<Card
+											key={product.name}
+											className="group overflow-hidden border-border/40 bg-background/80 backdrop-blur"
+										>
+											<div className="relative overflow-hidden rounded-b-[3rem] rounded-t-3xl">
+												<img
+													src={product.image || "/placeholder.svg"}
+													alt={product.name}
+													className="h-52 w-full object-cover transition duration-500 group-hover:scale-105"
+												/>
+												<div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+											</div>
+											<CardHeader className="space-y-2 pb-2">
+												<CardTitle className="text-lg text-foreground">
+													{product.name}
+												</CardTitle>
+												<p className="text-sm text-muted-foreground">
+													{product.description}
+												</p>
+											</CardHeader>
+											<CardContent className="space-y-4">
+												<div className="space-y-2 text-sm text-muted-foreground">
+													<span className="font-medium text-foreground">
+														Toolkit includes:
+													</span>
+													<ul className="grid grid-cols-2 gap-2">
+														{product.features.map((feature) => (
+															<li key={feature} className="flex items-center gap-2">
+																<span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-primary via-accent to-secondary" />
+																{feature}
+															</li>
+														))}
+													</ul>
+												</div>
+												<div className="flex gap-3">
+													<Button size="sm" className="flex-1" asChild>
+														<Link href="/contact">Get quotation</Link>
+													</Button>
+													<Button
+														size="sm"
+														variant="outline"
+														className="flex-1 border-border/60 bg-background/70"
+														asChild
+													>
+														<Link href="/contact">Prototype sample</Link>
+													</Button>
+												</div>
+											</CardContent>
+										</Card>
+									))}
+								</div>
+							</TabsContent>
+						))}
+					</Tabs>
+				</div>
+			</section>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {features.map((feature, index) => (
-              <Card key={index} className="text-center p-6 border-0 shadow-md hover:shadow-lg transition-shadow">
-                <CardContent className="p-0">
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-3">
-                    <feature.icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="font-semibold mb-2 text-sm">{feature.title}</h3>
-                  <p className="text-muted-foreground text-xs leading-relaxed">{feature.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+			<section className="relative overflow-hidden">
+				<div
+					className="absolute inset-0 bg-gradient-to-br from-secondary/25 via-background/85 to-accent/25"
+					aria-hidden="true"
+				/>
+				<div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+					<div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+						<div className="space-y-5">
+							<Badge className="bg-secondary/20 text-secondary-foreground">
+								Why choose our catalog
+							</Badge>
+							<h2 className="font-serif text-4xl text-foreground sm:text-5xl">
+								Purpose-built to protect product and planet
+							</h2>
+							<p className="text-lg text-muted-foreground">
+								We invest in material R&D, advanced testing, and supplier alignment
+								so you can launch with confidence and scale responsibly.
+							</p>
+						</div>
+						<div className="glass-panel rounded-3xl border border-border/40 bg-background/75 p-8">
+							<div className="grid gap-6 sm:grid-cols-2">
+								{differentiators.map((item) => (
+									<div key={item.title} className="space-y-3">
+										<div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary via-accent to-secondary text-primary-foreground">
+											<item.icon className="h-5 w-5" />
+										</div>
+										<h3 className="text-base font-semibold text-foreground">
+											{item.title}
+										</h3>
+										<p className="text-sm leading-relaxed text-muted-foreground">
+											{item.description}
+										</p>
+									</div>
+								))}
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
 
-      {/* Product Categories */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Tabs defaultValue="corrugated" className="w-full">
-            <div className="text-center mb-12">
-              <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6 text-balance">Product categories</h2>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8 text-pretty">
-                Explore our diverse range of packaging solutions organized by category and application.
-              </p>
-
-              <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-2 lg:grid-cols-4">
-                <TabsTrigger value="corrugated">Corrugated</TabsTrigger>
-                <TabsTrigger value="flexible">Flexible</TabsTrigger>
-                <TabsTrigger value="rigid">Rigid</TabsTrigger>
-                <TabsTrigger value="sustainable">Sustainable</TabsTrigger>
-              </TabsList>
-            </div>
-
-            {productCategories.map((category) => (
-              <TabsContent key={category.id} value={category.id} className="space-y-8">
-                <div className="text-center mb-12">
-                  <h3 className="font-serif text-3xl font-bold mb-4">{category.title}</h3>
-                  <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{category.description}</p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {category.products.map((product, index) => (
-                    <Card key={index} className="group hover:shadow-xl transition-all duration-300 border-0 shadow-md">
-                      <div className="aspect-video bg-secondary/20 rounded-t-lg mb-4 overflow-hidden">
-                        <img
-                          src={product.image || "/placeholder.svg"}
-                          alt={product.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                      </div>
-                      <CardHeader className="pb-4">
-                        <CardTitle className="text-xl font-semibold">{product.name}</CardTitle>
-                      </CardHeader>
-                      <CardContent className="space-y-4">
-                        <p className="text-muted-foreground leading-relaxed">{product.description}</p>
-                        <div className="space-y-2">
-                          <h4 className="font-medium text-sm">Key Features:</h4>
-                          <ul className="grid grid-cols-2 gap-1 text-sm">
-                            {product.features.map((feature, featureIndex) => (
-                              <li key={featureIndex} className="flex items-center space-x-2">
-                                <div className="w-1.5 h-1.5 bg-primary rounded-full flex-shrink-0" />
-                                <span className="text-muted-foreground">{feature}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div className="flex gap-2 pt-2">
-                          <Button size="sm" className="flex-1" asChild>
-                            <a href="/contact">Get Quote</a>
-                          </Button>
-                          <Button size="sm" variant="outline" className="flex-1 bg-transparent">
-                            Learn More
-                          </Button>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </TabsContent>
-            ))}
-          </Tabs>
-        </div>
-      </section>
-
-      {/* Industries Section */}
-      <section className="py-20 bg-secondary/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6 text-balance">Industry-specific solutions</h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto text-pretty">
-              Specialized packaging products tailored for different industry requirements and regulations.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {industries.map((industry, index) => (
-              <Card key={index} className="p-6 text-center hover:shadow-lg transition-shadow">
-                <CardContent className="p-0">
-                  <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
-                    <Package className="h-8 w-8 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2">{industry.name}</h3>
-                  <p className="text-muted-foreground mb-4">{industry.count}</p>
-                  <Button variant="outline" size="sm">
-                    View Products
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Quality Assurance */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6 text-balance">Quality you can trust</h2>
-              <p className="text-xl text-muted-foreground mb-8 text-pretty">
-                Every product undergoes rigorous quality testing to ensure it meets our high standards and your specific
-                requirements.
-              </p>
-              <div className="space-y-4">
-                <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-primary-foreground text-xs">✓</span>
-                  </div>
-                  <span>ISO 9001:2015 certified manufacturing processes</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-primary-foreground text-xs">✓</span>
-                  </div>
-                  <span>Comprehensive material testing and validation</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-primary-foreground text-xs">✓</span>
-                  </div>
-                  <span>Regular quality audits and continuous improvement</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-primary-foreground text-xs">✓</span>
-                  </div>
-                  <span>Compliance with international packaging standards</span>
-                </div>
-              </div>
-            </div>
-            <div className="relative">
-              <img
-                src="/placeholder.svg?key=quality-assurance"
-                alt="Quality assurance process"
-                className="rounded-2xl shadow-2xl"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  )
+			<section className="relative">
+				<div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+					<Card className="border-border/40 bg-background/80 backdrop-blur">
+						<CardContent className="grid gap-10 p-12 lg:grid-cols-[1fr_1fr]">
+							<div className="space-y-5">
+								<Badge className="bg-primary/15 text-primary">
+									Industry alignments
+								</Badge>
+								<h2 className="font-serif text-3xl text-foreground sm:text-4xl">
+									Tailored kits for the markets you serve
+								</h2>
+								<p className="text-lg text-muted-foreground">
+									Our category specialists co-create industry playbooks so your
+									packaging streamlines compliance, speed, and customer delight.
+								</p>
+							</div>
+							<div className="grid gap-4 sm:grid-cols-2">
+								{industries.map((industry) => (
+									<div
+										key={industry.name}
+										className="rounded-3xl border border-border/40 bg-background/75 p-6 text-sm text-muted-foreground"
+									>
+										<p className="text-base font-semibold text-foreground">
+											{industry.name}
+										</p>
+										<p className="mt-2">{industry.stat}</p>
+									</div>
+								))}
+							</div>
+						</CardContent>
+					</Card>
+				</div>
+			</section>
+		</div>
+	)
 }

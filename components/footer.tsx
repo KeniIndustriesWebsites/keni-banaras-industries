@@ -1,72 +1,131 @@
 import Link from "next/link"
-import { Mail, MapPin } from "lucide-react"
+import { ArrowRight, Instagram, Linkedin, Mail, MapPin, PhoneCall } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 export function Footer() {
+  const quickLinks = [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Services", href: "/services" },
+    { label: "Products", href: "/products" },
+    { label: "Contact", href: "/contact" },
+  ]
+
+  const studioLinks = [
+    "Packaging Strategy",
+    "Experience Design",
+    "Material Innovation",
+    "Lifecycle Audits",
+    "Supply Chain Mapping",
+  ]
+
   return (
-    <footer className="bg-primary text-primary-foreground">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Company Info */}
-          <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-primary-foreground rounded-sm flex items-center justify-center">
-                <span className="text-primary font-bold text-sm">BI</span>
+    <footer className="relative mt-24 overflow-hidden border-t border-border/60 bg-gradient-to-br from-background via-secondary/35 to-accent/25 text-foreground">
+      <div className="absolute inset-0 bg-grid-pattern opacity-40" aria-hidden="true" />
+      <div className="floating-shapes" aria-hidden="true" />
+
+      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div className="glass-panel relative -mt-24 flex flex-col gap-6 rounded-3xl border border-border/50 bg-background/85 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-12">
+          <div>
+            <p className="text-sm uppercase tracking-[0.4em] text-muted-foreground">Partner with us</p>
+            <h2 className="mt-3 max-w-xl text-2xl font-semibold text-foreground sm:text-3xl">
+              Let’s architect packaging experiences that feel crafted, sustainable, and unmistakably premium.
+            </h2>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Button
+              asChild
+              size="lg"
+              className="bg-gradient-to-r from-primary via-accent to-secondary text-primary-foreground"
+            >
+              <Link href="/contact" className="inline-flex items-center">
+                Book a strategy call
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="ghost" className="border border-border/60">
+              <Link href="/contact">Download portfolio</Link>
+            </Button>
+          </div>
+        </div>
+
+        <div className="mt-16 grid gap-12 md:grid-cols-5">
+          <div className="space-y-5 md:col-span-2">
+            <div className="flex items-center gap-3">
+              <div className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-primary/90 text-primary-foreground shadow-lg">
+                <span className="text-lg font-semibold">BI</span>
               </div>
-              <span className="font-serif text-xl font-semibold">Banaras Industries</span>
+              <div>
+                <p className="font-serif text-2xl font-semibold">Banaras Industries</p>
+                <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground">Packaging atelier</p>
+              </div>
             </div>
-            <p className="text-primary-foreground/80 text-sm leading-relaxed">
-              Leading packaging solutions provider delivering innovation, quality, and sustainability for businesses
-              across industries.
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              We blend craft, technology, and sustainable intent to orchestrate packaging systems that elevate brands and
+              protect what matters at every touchpoint.
             </p>
+            <div className="flex gap-4">
+              <Link
+                href="https://www.linkedin.com/company/banaras-industries"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/60 bg-background/60 text-muted-foreground transition hover:-translate-y-1 hover:text-foreground"
+              >
+                <Linkedin className="h-4 w-4" />
+              </Link>
+              <Link
+                href="https://www.instagram.com/banarasindustries"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/60 bg-background/60 text-muted-foreground transition hover:-translate-y-1 hover:text-foreground"
+              >
+                <Instagram className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              {["Home", "About", "Services", "Products", "Contact"].map((item) => (
-                <li key={item}>
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-muted-foreground">Navigation</h3>
+            <ul className="space-y-3 text-sm">
+              {quickLinks.map((item) => (
+                <li key={item.href}>
                   <Link
-                    href={item === "Home" ? "/" : `/${item.toLowerCase()}`}
-                    className="text-primary-foreground/80 hover:text-primary-foreground transition-colors text-sm"
+                    href={item.href}
+                    className="group inline-flex items-center gap-2 text-muted-foreground transition hover:text-foreground"
                   >
-                    {item}
+                    <span className="inline-flex h-1.5 w-1.5 rounded-full bg-gradient-to-r from-primary via-accent to-secondary transition group-hover:scale-125" />
+                    {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Services */}
-          <div>
-            <h3 className="font-semibold mb-4">Services</h3>
-            <ul className="space-y-2 text-sm text-primary-foreground/80">
-              <li>Custom Packaging</li>
-              <li>Industrial Solutions</li>
-              <li>Sustainable Materials</li>
-              <li>Design Consultation</li>
-              <li>Quality Assurance</li>
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-muted-foreground">Studio</h3>
+            <ul className="space-y-3 text-sm text-muted-foreground">
+              {studioLinks.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div>
-            <h3 className="font-semibold mb-4">Contact Info</h3>
-            <div className="space-y-3">
-              <div className="flex items-start space-x-3">
-                <MapPin className="h-4 w-4 mt-1 text-primary-foreground/80" />
-                <div className="text-sm text-primary-foreground/80">
+          <div className="space-y-5">
+            <h3 className="text-sm font-semibold uppercase tracking-[0.3em] text-muted-foreground">Contact</h3>
+            <div className="space-y-4 text-sm text-muted-foreground">
+              <div className="flex items-start gap-3">
+                <MapPin className="mt-1 h-4 w-4" />
+                <div>
                   <p>B 11/64 A, Ahata Rohela</p>
                   <p>Bhelupur, Varanasi</p>
-                  <p>Uttar Pradesh, 221001</p>
+                  <p>Uttar Pradesh · 221001</p>
                 </div>
               </div>
-              <div className="flex items-center space-x-3">
-                <Mail className="h-4 w-4 text-primary-foreground/80" />
-                <a
-                  href="mailto:pardeep@banarasindustries.com"
-                  className="text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors"
-                >
+              <div className="flex items-center gap-3">
+                <PhoneCall className="h-4 w-4" />
+                <a href="tel:+919876543210" className="transition hover:text-foreground">
+                  +91 98765 43210
+                </a>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail className="h-4 w-4" />
+                <a href="mailto:pardeep@banarasindustries.com" className="transition hover:text-foreground">
                   pardeep@banarasindustries.com
                 </a>
               </div>
@@ -74,8 +133,19 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-primary-foreground/20 mt-8 pt-8 text-center">
-          <p className="text-primary-foreground/60 text-sm">© 2025 Banaras Industries. All rights reserved.</p>
+        <div className="mt-16 flex flex-col gap-4 border-t border-border/40 pt-6 text-sm text-muted-foreground/90 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2025 Banaras Industries. Crafted in Varanasi with sustainable intent.</p>
+          <div className="flex gap-6">
+            <Link href="/privacy" className="hover:text-foreground">
+              Privacy
+            </Link>
+            <Link href="/terms" className="hover:text-foreground">
+              Terms
+            </Link>
+            <Link href="mailto:pardeep@banarasindustries.com" className="hover:text-foreground">
+              Supply partners
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

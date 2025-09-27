@@ -2,7 +2,8 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Menu, X } from "lucide-react"
+import Image from "next/image"
+import { Menu, PhoneCall, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function Navigation() {
@@ -17,64 +18,81 @@ export function Navigation() {
   ]
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-primary rounded-sm flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-sm">BI</span>
-            </div>
-            <span className="font-serif text-xl font-semibold">Banaras Industries</span>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium"
-              >
-                {item.label}
+    <nav className="fixed inset-x-0 top-0 z-50">
+      <div className="pointer-events-none">
+        <div className="mx-auto flex max-w-7xl justify-center px-4 sm:px-6 lg:px-8">
+          <div className="pointer-events-auto mt-6 w-full rounded-full border border-border/60 bg-background/70 px-4 py-2 shadow-lg shadow-foreground/10 backdrop-blur-xl">
+            <div className="flex items-center justify-between gap-6">
+              <Link href="/" className="group flex items-center gap-3">
+                <div className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-primary/90 text-primary-foreground shadow-lg">
+                  <Image src="/banaraslogo.png" alt="Banaras Industries" fill className="object-cover" priority />
+                </div>
+                <div>
+                  <p className="font-serif text-lg font-semibold leading-none text-foreground">Banaras Industries</p>
+                  <span className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                    Packaging Atelier
+                  </span>
+                </div>
               </Link>
-            ))}
-            <Button size="sm" className="ml-4">
-              Get Quote
-            </Button>
-          </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <Button variant="ghost" size="sm" onClick={() => setIsOpen(!isOpen)}>
-              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </Button>
+              <div className="hidden flex-1 items-center justify-center gap-10 md:flex">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="relative text-sm font-medium text-muted-foreground transition-all duration-300 hover:text-foreground"
+                  >
+                    <span>{item.label}</span>
+                    <span className="absolute inset-x-0 -bottom-1 h-0.5 scale-x-0 rounded-full bg-gradient-to-r from-primary via-accent to-secondary transition-transform duration-300 group-hover:scale-x-100" />
+                  </Link>
+                ))}
+              </div>
+
+              <div className="hidden items-center gap-3 md:flex">
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="sm"
+                  className="border border-border/70 bg-background/60 backdrop-blur"
+                >
+                  <Link href="/contact" className="inline-flex items-center">
+                    <PhoneCall className="mr-2 h-4 w-4" />
+                    Call team
+                  </Link>
+                </Button>
+              </div>
+
+              <div className="md:hidden">
+                <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)}>
+                  {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
 
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 bg-background border-t border-border">
+      {isOpen && (
+        <div className="mx-auto mt-4 max-w-7xl px-4 sm:px-6 lg:px-8 md:hidden">
+          <div className="glass-panel rounded-3xl border border-border/60 p-6">
+            <div className="flex flex-col gap-4">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="block px-3 py-2 text-muted-foreground hover:text-foreground transition-colors text-sm font-medium"
+                  className="text-base font-medium text-muted-foreground transition-colors hover:text-foreground"
                   onClick={() => setIsOpen(false)}
                 >
                   {item.label}
                 </Link>
               ))}
-              <div className="px-3 py-2">
-                <Button size="sm" className="w-full">
-                  Get Quote
-                </Button>
-              </div>
+              <Button asChild className="bg-gradient-to-r from-primary via-accent to-secondary text-primary-foreground">
+                <Link href="/contact">Connect with the studio</Link>
+              </Button>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </nav>
   )
 }
