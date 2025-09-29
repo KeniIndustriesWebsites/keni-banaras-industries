@@ -19,9 +19,9 @@ const contactMethods = [
 		icon: PhoneCall,
 		title: "Schedule a call",
 		description: "Book time with our team for urgent requirements.",
-		contact: "+91 98765 43210",
+		contact: "+91 62849 97201",
 		cta: "Call now",
-		href: "tel:+919876543210",
+		href: "tel:+916284997201",
 	},
 ]
 
